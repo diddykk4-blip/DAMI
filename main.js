@@ -133,4 +133,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
         startSlideInterval();
     }
+
+    // 5. Give Dropdown
+    const giveDropdown = document.getElementById('give-dropdown');
+    const giveTrigger  = giveDropdown && giveDropdown.querySelector('.give-trigger');
+
+    if (giveTrigger) {
+        // Toggle on trigger click
+        giveTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = giveDropdown.classList.toggle('open');
+            giveTrigger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close when clicking anywhere outside
+        document.addEventListener('click', (e) => {
+            if (!giveDropdown.contains(e.target)) {
+                giveDropdown.classList.remove('open');
+                giveTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                giveDropdown.classList.remove('open');
+                giveTrigger.setAttribute('aria-expanded', 'false');
+                giveTrigger.blur();
+            }
+        });
+    }
 });
+

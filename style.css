@@ -1,5 +1,5 @@
 /* 
-   theme: David Aboderin Ministries
+   theme: Faith Family Bible Church (FFBC)
    palette: Deep Kingdom Green
 */
 
@@ -214,16 +214,50 @@ img {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    /* Natural colours — drop-shadow for legibility on dark background */
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.45));
+    transition: filter 0.4s ease;
+}
+
+.logo-text {
     font-family: var(--font-heading);
     font-size: 1.5rem;
     font-weight: 700;
     color: white;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    transition: color 0.4s ease;
 }
 
-.navbar.scrolled .logo,
+.navbar.scrolled .logo-img {
+    filter: none;
+}
+
+.navbar.scrolled .logo-text {
+    color: var(--color-primary);
+}
+
 .navbar.scrolled .nav-links a {
     color: var(--color-primary);
+}
+
+.footer-logo-img {
+    height: 56px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 12px;
+    /* Natural logo colours on dark footer */
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
 }
 
 .nav-links {
@@ -249,7 +283,192 @@ img {
 }
 
 .navbar.scrolled .nav-btn {
+    background-color: var(--color-secondary);
     border-color: var(--color-secondary);
+    color: white !important;
+    opacity: 1;
+}
+
+.navbar.scrolled .nav-btn:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* ── Give Dropdown ─────────────────────────────── */
+.nav-dropdown {
+    position: relative;
+}
+
+/* The trigger is a <button> styled like the pill nav-btn */
+.give-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    /* Explicit white for the dark hero state */
+    color: white;
+    opacity: 0.9;
+}
+
+.give-trigger:hover {
+    opacity: 1;
+}
+
+/* On scroll: white text on solid green pill */
+.navbar.scrolled .give-trigger {
+    color: white;
+    opacity: 1;
+}
+
+.give-chevron {
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.nav-dropdown.open .give-chevron {
+    transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.give-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    min-width: 260px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(15, 61, 46, 0.14), 0 2px 8px rgba(0,0,0,0.06);
+    padding: 8px;
+    list-style: none;
+    /* Hidden state */
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 2000;
+}
+
+/* Open state */
+.nav-dropdown.open .give-menu {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Arrow tip pointing up */
+.give-menu::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    right: 22px;
+    width: 14px;
+    height: 14px;
+    background: white;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    box-shadow: -2px -2px 5px rgba(0,0,0,0.04);
+}
+
+/* Each option row */
+.give-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    color: var(--color-text-dark) !important;
+    opacity: 1 !important;
+    transition: background 0.18s ease;
+    text-decoration: none;
+}
+
+.give-option:hover {
+    background: var(--color-bg-mint);
+}
+
+.give-option-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-mint);
+    border-radius: 8px;
+}
+
+.give-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.give-option-text strong {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    font-family: var(--font-body);
+}
+
+.give-option-text small {
+    font-size: 0.775rem;
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+/* Divider between options */
+.give-menu li:not(:last-child) .give-option {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    border-radius: 10px 10px 0 0;
+}
+
+/* Mobile: dropdown stacks below, full width */
+@media (max-width: 768px) {
+    .give-menu {
+        position: static;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        box-shadow: none;
+        background: rgba(255,255,255,0.08);
+        border-radius: 10px;
+        margin-top: 8px;
+        display: none;
+    }
+
+    .nav-dropdown.open .give-menu {
+        display: block;
+    }
+
+    .give-menu::before {
+        display: none;
+    }
+
+    .give-option {
+        color: white !important;
+    }
+
+    .give-option:hover {
+        background: rgba(255,255,255,0.12);
+    }
+
+    .give-option-text strong {
+        color: white;
+    }
+
+    .give-option-text small {
+        color: rgba(255,255,255,0.65);
+    }
+
+    .give-option-icon {
+        background: rgba(255,255,255,0.12);
+    }
 }
 
 /* Hero Section */
@@ -753,6 +972,24 @@ img {
     padding-bottom: var(--spacing-md);
     font-size: 0.9rem;
 }
+
+.footer-logo-img {
+    height: 56px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+}
+
+.footer-brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
 
 .footer-grid {
     display: grid;

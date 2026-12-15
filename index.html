@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>David Aboderin Ministries | Loving, Laughing & Caring</title>
+    <title>Faith Family Bible Church | Loving, Laughing & Caring</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,10 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">DAMI</a>
+            <a href="#" class="logo">
+                <img src="assets/ffbc_logo1.png" alt="Faith Family Bible Church" class="logo-img">
+                <span class="logo-text">FFBC</span>
+            </a>
             <button class="mobile-toggle" aria-label="Toggle navigation">
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -35,8 +38,35 @@
                 <li><a href="#sermons">Sermons</a></li>
                 <li><a href="#books">Books</a></li>
                 <li><a href="#events">Events</a></li>
-                <li><a href="#give">Give</a></li>
-                <li><a href="#contact" class="nav-btn">Contact</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="nav-dropdown" id="give-dropdown">
+                    <button class="nav-btn give-trigger" aria-haspopup="true" aria-expanded="false">
+                        Give
+                        <svg class="give-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <ul class="give-menu" role="menu">
+                        <li role="none">
+                            <a href="#" role="menuitem" class="give-option">
+                                <span class="give-option-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                                </span>
+                                <span class="give-option-text">
+                                    <strong>Give with Card / Transfer</strong>
+                                    <small>Debit card or bank transfer</small>
+                                </span>
+                            </a>
+                        </li>
+                        <li role="none">
+                            <a href="#" role="menuitem" class="give-option">
+                                <span class="give-option-icon">₿</span>
+                                <span class="give-option-text">
+                                    <strong>Give with Crypto</strong>
+                                    <small>Bitcoin, USDT &amp; more</small>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
             </ul>
         </div>
     </nav>
@@ -45,7 +75,7 @@
     <header id="home" class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content container fade-in-up">
-            <span class="hero-subtitle">Welcome to David Aboderin Ministries</span>
+            <span class="hero-subtitle">Welcome to Faith Family Bible Church</span>
             <h1>Loving, Laughing &<br> Caring for one another</h1>
             <p class="hero-subtext">Teaching truth. Raising leaders. Strengthening homes.</p>
             <div class="hero-buttons">
@@ -61,12 +91,12 @@
             <div class="about-text fade-in-left">
                 <h6 class="section-label">Who We Are</h6>
                 <h2>Intersecting Faith &<br> <span class="accent-text">Real Life</span></h2>
-                <p>David Aboderin Ministries Int'l (DAMI) is committed to bringing the Gospel into the reality of
+                <p>Faith Family Bible Church (FFBC) is committed to bringing the Gospel into the reality of
                     everyday life. We are dedicated to helping youths and adults find direction, acquire skills, and
                     become relevant leaders in their world.</p>
-                <p>Led by Dr. David Aboderin, a bondservant of the Lord Jesus Christ, we believe in the power of the
+                <p>Led by our leadership, a team of bondservants of the Lord Jesus Christ, we believe in the power of the
                     Word to transform hearts and homes.</p>
-                <a href="#" class="text-link">Learn More About Dr. David &rarr;</a>
+                <a href="#" class="text-link">Learn More About FFBC &rarr;</a>
             </div>
             <div class="about-image fade-in-right">
                 <!-- Placeholder for Pastor/Ministry Image -->
@@ -135,7 +165,7 @@
             <blockquote class="fade-in-up">
                 "Change must come! We are raising a generation of leaders who will stand for truth and impact their
                 world."
-                <cite>&mdash; Dr. David Aboderin</cite>
+                <cite>&mdash; Faith Family Bible Church</cite>
             </blockquote>
         </div>
     </section>
@@ -310,12 +340,13 @@
     <footer class="footer inverted">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <h2 class="logo">DAMI</h2>
+                <img src="assets/ffbc_logo1.png" alt="Faith Family Bible Church" class="footer-logo-img">
+                <h2 class="footer-brand-name">FFBC</h2>
                 <p>Intersecting faith and real life.</p>
                 <div class="contact-info">
                     <p>17 Kosoko Street, Ojodu, Berger, Lagos</p>
                     <p>+234 802 314 0458</p>
-                    <p>info@davidaboderin.com</p>
+                    <p>info@faithfamilybiblechurch.com</p>
                 </div>
             </div>
             <div class="footer-links">
@@ -337,14 +368,17 @@
             <div class="footer-links">
                 <h4>Connect</h4>
                 <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://web.facebook.com/faithfamilyofficial" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/@FaithFamilyBibleChurch" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/david.kaboderin" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/davkabode" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="vertical-align:middle;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+                    </a>
                 </div>
             </div>
         </div>
         <div class="footer-bottom container">
-            <p>&copy; 2026 David Aboderin Ministries Int'l. All rights reserved.</p>
+            <p>&copy; 2026 Faith Family Bible Church. All rights reserved.</p>
         </div>
     </footer>
 
