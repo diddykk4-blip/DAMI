@@ -17,18 +17,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.querySelector('.mobile-toggle');
     const navLinks = document.querySelector('.nav-links');
 
-    if (mobileToggle) {
-        mobileToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            // Toggle hamburger animation if needed
+    const closeMobileMenu = () => {
+        if (!navLinks) return;
+        navLinks.classList.remove('active');
+        if (mobileToggle) {
+            mobileToggle.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+    };
+
+    if (mobileToggle && navLinks) {
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = navLinks.classList.toggle('active');
+            mobileToggle.classList.toggle('active', isOpen);
+            mobileToggle.setAttribute('aria-expanded', isOpen);
         });
     }
 
-    // Close mobile menu when clicking a link
+    // Close mobile menu when clicking a link or outside the drawer
     document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-        });
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (navLinks && navLinks.classList.contains('active') &&
+            !navLinks.contains(e.target) &&
+            mobileToggle && !mobileToggle.contains(e.target)) {
+            closeMobileMenu();
+        }
     });
 
     // 3. Scroll Reveal Animation
